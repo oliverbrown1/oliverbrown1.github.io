@@ -1,86 +1,112 @@
-import React from "react";
-import { motion } from "motion/react"
+"use client";
 
-type educationEntry = {
-    id : string;
-    degree : string;
-    school : string;
-    date_start : string;
-    date_end : string;
-    desc: string;
+import { motion } from "motion/react";
 
-}
+type EducationEntry = {
+  id: string;
+  degree: string;
+  school: string;
+  dateStart: string;
+  dateEnd: string;
+  description: string;
+};
 
-const educations : educationEntry[] = [
-    {
-        id : "ed1",
-        degree : "Computer Science BSc",
-        school : "University of Warwick",
-        date_start : "2022",
-        date_end : "2025",
-        desc : " Recently graduated from the University of Warwick with a 2:1 and have completed a dissertation exploring the use of Deep Reinforcement Learning in 'speedrunning' (3D) games. In this project I learnt a lot about different Reinforcement Learning methods and how to apply them into an agents behaviour using Tensorflow and NumPy, and best practices for training neural nets in general.",
-    },
-    {
-        id : "ed2",
-        degree : "IB Diploma (A-level equivalent)",
-        school : "Dartford Grammar School",
-        date_start : "2020",
-        date_end : "2022",
-        desc: "Graduated sixth form with an IB Diploma, taking higher Mathematics, Physics and Computer Science. Achieved 43/45 points in total and a 7 in all my higher level subjects."
-    }
-]
+const educations: EducationEntry[] = [
+  {
+    id: "ed1",
+    degree: "Computer Science BSc",
+    school: "University of Warwick",
+    dateStart: "2022",
+    dateEnd: "2025",
+    description:
+      "Graduated with a 2:1 and completed a dissertation on applying deep reinforcement learning to speedrunning in 3D games, which sharpened my understanding of training strategy, experimentation, and agent behavior.",
+  },
+  {
+    id: "ed2",
+    degree: "IB Diploma",
+    school: "Dartford Grammar School",
+    dateStart: "2020",
+    dateEnd: "2022",
+    description:
+      "Focused on Mathematics, Physics, and Computer Science at higher level, finishing with 43/45 overall and 7s across all higher-level subjects.",
+  },
+];
 
 const Education = () => {
   return (
-    <div className="card bg-base-100 w-full h-full shadow-sm p-1 md:p-5">
-        <div className="flex w-full flex-col items-start justify-start gap-6">
-            <p className="text-xs uppercase tracking-[0.4em] text-secondary">Education</p>
-            {/* Open the modal using document.getElementById('ID').showModal() method */}
-            <div className="w-full space-y-5">
-            {educations.map((ed) => (
-                <div key={ed.id}>
-                    <motion.button
-                        whileHover={{
-                        scale: 1.05,
-                        transition: { duration: 0.3 },
-                        }}
-                        className="btn btn-ghost w-full rounded-2xl border border-base-200 bg-base-100/70 p-4 text-base font-semibold text-base-content flex flex-col items-start mb-8 lg:mb-0 text-left"
-                        onClick={() => {
-                          const dialog = document.getElementById(
-                            ed.id
-                          ) as HTMLDialogElement | null;
-                          dialog?.showModal();
-                        }}
-                    >
-                        <div className="flex flex-row justify-between w-full">
-                            <span className="text-secondary text-sm lg:text-md">
-                              {ed.degree},{" "}
-                              <span className="text-base-content/70 text-sm lg:text-md">
-                                {ed.school}
-                              </span>
-                            </span>
-                            <span className="rounded-full border border-secondary/40 px-3 py-1 text-xs lg:text-md font-semibold text-secondary">
-                            {ed.date_start} - {ed.date_end}
-                            </span>
-                        </div>
-                    </motion.button>
-                    <dialog id={ed.id} className="modal">
-                    <div className="modal-box">
-                        <h3 className="font-bold text-xl">{ed.degree}</h3>
-                        <h5 className="text-lg text-gray-500">{ed.school}</h5>
-                        <p className="py-4 text-lg">{ed.desc}</p>
-                        <form method="dialog" className="modal-backdrop"> <button className="btn" type="submit">close</button></form>
-                    </div>
-                    <form method="dialog" className="modal-backdrop">
-                        <motion.button type="submit">close</motion.button>
-                    </form>
-                    </dialog>
-                    
-                </div>
-            ))}
-            </div>
+    <article className="editorial-card h-full p-5 lg:p-6">
+      <div className="flex h-full flex-col gap-5">
+        <div className="space-y-2">
+          <p className="section-label">Education</p>
+          <p className="text-sm leading-7 text-base-content/72">
+            Formal grounding in computer science, with the strongest emphasis on
+            learning systems and disciplined technical foundations.
+          </p>
         </div>
-    </div>
+
+        <div className="space-y-4">
+          {educations.map((education, index) => (
+            <div key={education.id}>
+              <motion.button
+                className="group w-full rounded-[1.4rem] border border-base-content/10 bg-base-100/70 p-5 text-left"
+                onClick={() => {
+                  const dialog = document.getElementById(
+                    education.id
+                  ) as HTMLDialogElement | null;
+                  dialog?.showModal();
+                }}
+                transition={{ duration: 0.2 }}
+                whileHover={{ y: -2 }}
+              >
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="space-y-2">
+                    <p className="font-mono-ui text-xs uppercase tracking-[0.16em] text-secondary">
+                      {index === 0 ? "Core degree" : "Academic foundation"}
+                    </p>
+                    <h3 className="text-lg font-semibold text-base-content">
+                      {education.degree}
+                    </h3>
+                    <p className="text-sm leading-6 text-base-content/68">
+                      {education.school}
+                    </p>
+                  </div>
+                  <span className="rounded-full border border-secondary/25 bg-secondary/8 px-3 py-1 text-sm text-secondary">
+                    {education.dateStart} - {education.dateEnd}
+                  </span>
+                </div>
+              </motion.button>
+
+              <dialog className="modal" id={education.id}>
+                <div className="modal-box max-w-2xl rounded-[1.75rem] border border-base-content/10 bg-base-100">
+                  <p className="font-mono-ui text-xs uppercase tracking-[0.16em] text-secondary">
+                    Education
+                  </p>
+                  <h3 className="mt-3 text-2xl font-semibold text-base-content">
+                    {education.degree}
+                  </h3>
+                  <p className="mt-1 text-base text-base-content/62">
+                    {education.school}
+                  </p>
+                  <p className="mt-5 text-base leading-8 text-base-content/78">
+                    {education.description}
+                  </p>
+                  <div className="modal-action">
+                    <form method="dialog">
+                      <button className="btn btn-primary rounded-full px-5">
+                        Close
+                      </button>
+                    </form>
+                  </div>
+                </div>
+                <form className="modal-backdrop" method="dialog">
+                  <button type="submit">close</button>
+                </form>
+              </dialog>
+            </div>
+          ))}
+        </div>
+      </div>
+    </article>
   );
 };
 

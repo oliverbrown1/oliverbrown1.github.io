@@ -1,48 +1,35 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-/* :root {
-  --background: #000000;
-  --foreground: #f5f5f5;
-  --secondary-color: #f43098;
-} */
-
-@plugin "daisyui/theme" {
-  name: "business";
-  default: true;
-  --color-primary: blue;
-  --color-secondary: #f43098;
-}
 @plugin "daisyui/theme" {
   name: "custom";
   default: true;
-  /* prefersdark: false; set as default dark mode (prefers-color-scheme:dark) */
-  color-scheme: dark;
+  color-scheme: light;
 
-  --color-base-100: #000000;
-  --color-base-200: #0b0b0b;
-  --color-base-300: #161616;
-  --color-base-content: #f5f5f5;
-  --color-primary: #1d4ed8;
-  --color-primary-content: #ffffff;
-  --color-secondary: #f43098;
-  --color-secondary-content: #1f2937;
-  --color-accent: #a855f7;
-  --color-accent-content: #ffffff;
+  --color-base-100: #f6f1e8;
+  --color-base-200: #eadfcd;
+  --color-base-300: #dbc9ad;
+  --color-base-content: #172033;
+  --color-primary: #0b57d0;
+  --color-primary-content: #f8fbff;
+  --color-secondary: #ab4f16;
+  --color-secondary-content: #fff8f4;
+  --color-accent: #0f766e;
+  --color-accent-content: #effcf8;
   --color-neutral: #1f2937;
   --color-neutral-content: #f3f4f6;
-  --color-info: #0ea5e9;
-  --color-info-content: #ffffff;
-  --color-success: #22c55e;
-  --color-success-content: #0f172a;
-  --color-warning: #f97316;
-  --color-warning-content: #0f172a;
-  --color-error: #ef4444;
-  --color-error-content: #ffffff;
+  --color-info: #2563eb;
+  --color-info-content: #eff6ff;
+  --color-success: #15803d;
+  --color-success-content: #f0fdf4;
+  --color-warning: #b45309;
+  --color-warning-content: #fffbeb;
+  --color-error: #b91c1c;
+  --color-error-content: #fef2f2;
 
   --radius-selector: 1rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.5rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -50,35 +37,20 @@
   --noise: 0;
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */
-
 html {
-  scroll-behavior: smooth !important;
-  background: var(--background) !important;
-  background-image: none !important;
+  scroll-behavior: smooth;
+  background: var(--color-base-100);
 }
 
 body {
-  background: var(--background) !important;
-  background-image: none !important;
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@keyframes hero-fade {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(11, 87, 208, 0.12), transparent 24rem),
+    radial-gradient(circle at top right, rgba(171, 79, 22, 0.16), transparent 20rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 22rem),
+    var(--color-base-100);
+  color: var(--color-base-content);
+  font-family: var(--font-space-grotesk), sans-serif;
 }
 
 body::before {
@@ -87,25 +59,136 @@ body::before {
   inset: 0;
   z-index: 0;
   background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.35) 0,
-      rgba(255, 255, 255, 0.35) 1px,
-      transparent 1px,
-      transparent 60px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.35) 0,
-      rgba(255, 255, 255, 0.35) 1px,
-      transparent 1px,
-      transparent 60px
-    );
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+    linear-gradient(rgba(23, 32, 51, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 32, 51, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 90%);
   pointer-events: none;
 }
 
 body > * {
   position: relative;
   z-index: 1;
+}
+
+a,
+button {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 22%, white);
+  color: var(--color-base-content);
+}
+
+.font-display {
+  font-family: var(--font-dm-serif), serif;
+}
+
+.font-mono-ui {
+  font-family: var(--font-ibm-plex-mono), monospace;
+}
+
+.section-shell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(23, 32, 51, 0.08);
+  border-radius: 2rem;
+  background: rgba(255, 250, 244, 0.7);
+  box-shadow:
+    0 12px 32px rgba(23, 32, 51, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+}
+
+.section-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-base-content) 64%, white);
+}
+
+.section-label::before {
+  content: "";
+  width: 2.75rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-secondary) 55%, white);
+}
+
+.eyebrow-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 32, 51, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 0.45rem 0.8rem;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.editorial-card {
+  border-radius: 1.5rem;
+  border: 1px solid rgba(23, 32, 51, 0.08);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 24px rgba(23, 32, 51, 0.06);
+}
+
+.editorial-card-soft {
+  border-radius: 1.5rem;
+  border: 1px solid rgba(23, 32, 51, 0.08);
+  background: rgba(255, 255, 255, 0.52);
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-fade {
+  opacity: 0;
+  animation: hero-fade 700ms ease forwards;
+}
+
+.animate-drift-in {
+  opacity: 0;
+  animation: drift-in 700ms ease forwards;
 }
