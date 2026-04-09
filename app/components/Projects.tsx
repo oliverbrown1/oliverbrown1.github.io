@@ -175,9 +175,10 @@ const Projects = () => {
             id={card.id}
             className="carousel-item w-full justify-center items-center"
             data-carousel-item
+            rel="noopener noreferrer"
           >
-            <div className="card bg-base-100 image-full w-full md:w-3/4 h-full shadow-sm">
-              <figure>
+            <div className="card bg-base-100 image-full relative w-full md:w-3/4 h-full shadow-sm">
+              <figure className="relative">
                 <Image
                   src={card.image}
                   alt={card.name}
@@ -188,21 +189,22 @@ const Projects = () => {
                 />
               </figure>
               <div className={`card-body justify-center text-center items-center text-lg gap-3 ${card.text_colour}`}>
-                <h2 className="card-title text-lg">{card.name}</h2>
+                <h2 className="card-title text-lg tracking-tight">{card.name}</h2>
                 <div className="flex w-full flex-col items-center gap-3">
-                  <p className="max-w-2xl text-center leading-relaxed text-md invisible md:visible">
+                  <p className="max-w-2xl text-center leading-relaxed text-sm md:text-base">
                     {card.description}
                   </p>
                   <div className="flex flex-row flex-wrap items-center justify-center gap-1.5 text-sm">
                     {card.tooltip_names.map((name, index) => (
                       <div key={name} className="tooltip" data-tip={name}>
                         <button data-bs-placement="top" title={name}>
-                          <img
-                            height="36"
-                            width="36"
-                            src={card.tooltip_urls[index]}
+                          <Image
                             alt={name}
+                            height={36}
+                            src={card.tooltip_urls[index]}
                             style={name === "Express.js" ? { filter: "invert(1)" } : undefined}
+                            unoptimized
+                            width={36}
                           />
                         </button>
                       </div>

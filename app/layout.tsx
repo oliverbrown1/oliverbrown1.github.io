@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="business">
+    <html lang="en" data-theme="custom">
       <head>
         <link rel="icon" href="/logo_updated.png" type="image/png" />
       </head>

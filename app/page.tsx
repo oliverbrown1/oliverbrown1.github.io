@@ -30,8 +30,7 @@ export default function Home() {
         />
       </div>
 
-
-      <main className="px-6 py-12">
+      <main className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
         <Hero buttonOnClick={enableAboutMe}/>
 
         <About aboutMePressed={aboutMePressed} toggleAboutMe={toggleAboutMe}  />

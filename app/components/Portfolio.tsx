@@ -1,9 +1,7 @@
-import Image from "next/image";
 import React from "react";
 import Education from "./Education";
 import Experience from "./Experience";
 import Projects from "./Projects";
-import PortfolioWebsite from "../../assets/PortfolioWebsite.png";
 
 const Portfolio = () => {
   return (
@@ -29,7 +27,7 @@ const Portfolio = () => {
             </div>
         </div>
 
-        <div className="relative rounded-3xl border border-base-200/70 bg-base-100/70 p-5 shadow-sm">
+        <div id="projects" className="relative rounded-3xl border border-base-200/70 bg-base-100/70 p-5 shadow-sm">
           <Projects />
         </div>
       </div>

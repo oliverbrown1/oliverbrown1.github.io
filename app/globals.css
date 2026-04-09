@@ -9,7 +9,7 @@
 
 @plugin "daisyui/theme" {
   name: "business";
-  default: true;
+  default: false;
   --color-primary: blue;
   --color-secondary: #f43098;
 }
@@ -19,17 +19,17 @@
   /* prefersdark: false; set as default dark mode (prefers-color-scheme:dark) */
   color-scheme: dark;
 
-  --color-base-100: #000000;
-  --color-base-200: #0b0b0b;
-  --color-base-300: #161616;
-  --color-base-content: #f5f5f5;
-  --color-primary: #1d4ed8;
+  --color-base-100: #050816;
+  --color-base-200: #0b1020;
+  --color-base-300: #141b2f;
+  --color-base-content: #eef2ff;
+  --color-primary: #4f7cff;
   --color-primary-content: #ffffff;
-  --color-secondary: #f43098;
-  --color-secondary-content: #1f2937;
-  --color-accent: #a855f7;
+  --color-secondary: #7ee7ff;
+  --color-secondary-content: #03131a;
+  --color-accent: #8b5cf6;
   --color-accent-content: #ffffff;
-  --color-neutral: #1f2937;
+  --color-neutral: #111827;
   --color-neutral-content: #f3f4f6;
   --color-info: #0ea5e9;
   --color-info-content: #ffffff;
@@ -59,15 +59,16 @@
 
 html {
   scroll-behavior: smooth !important;
-  background: var(--background) !important;
-  background-image: none !important;
+  background: var(--color-base-100) !important;
 }
 
 body {
-  background: var(--background) !important;
-  background-image: none !important;
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top center, rgba(79, 124, 255, 0.15), transparent 28rem),
+    linear-gradient(180deg, #08101f 0%, #050816 48%, #04060f 100%);
+  color: var(--color-base-content);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 @keyframes hero-fade {
@@ -89,23 +90,60 @@ body::before {
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.35) 0,
-      rgba(255, 255, 255, 0.35) 1px,
+      rgba(148, 163, 184, 0.12) 0,
+      rgba(148, 163, 184, 0.12) 1px,
       transparent 1px,
       transparent 60px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.35) 0,
-      rgba(255, 255, 255, 0.35) 1px,
+      rgba(148, 163, 184, 0.12) 0,
+      rgba(148, 163, 184, 0.12) 1px,
       transparent 1px,
       transparent 60px
     );
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+  filter: drop-shadow(0 0 10px rgba(79, 124, 255, 0.12));
   pointer-events: none;
 }
 
 body > * {
   position: relative;
   z-index: 1;
+}
+
+.section-label {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.surface-panel {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(15, 23, 42, 0.54) 100%
+  );
+  box-shadow:
+    0 20px 40px rgba(2, 6, 23, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+}
+
+.button-refined {
+  border-radius: 9999px;
+  border-color: rgba(126, 231, 255, 0.2);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 24px rgba(2, 6, 23, 0.28);
+}
+
+.skill-chip {
+  border-radius: 9999px;
+  border: 1px solid rgba(126, 231, 255, 0.16);
+  background: rgba(15, 23, 42, 0.55);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.78rem;
+  color: rgba(226, 232, 240, 0.9);
 }
