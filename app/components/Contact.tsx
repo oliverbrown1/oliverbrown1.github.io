@@ -18,7 +18,7 @@ const Contact = () => {
         <div className="grid gap-4 rounded-3xl border border-base-200 bg-base-100/70 p-6 md:grid-cols-3">
           <a
             href="mailto:olivertouki@gmail.com"
-            className="btn btn-primary h-14 rounded-2xl px-6 text-base font-semibold"
+            className="btn btn-primary button-refined h-14 rounded-2xl px-6 text-base font-semibold"
             target="_blank"
           >
             <svg
@@ -38,7 +38,7 @@ const Contact = () => {
           </a>
           <a
             href="https://www.linkedin.com/in/oliver-brown-53067a25b/"
-            className="btn btn-outline h-14 rounded-2xl px-4 text-base font-semibold"
+            className="btn btn-outline button-refined h-14 rounded-2xl px-4 text-base font-semibold"
             target="_blank"
           >
             <svg
@@ -53,7 +53,7 @@ const Contact = () => {
           </a>
           <a
             href="https://github.com/oliverbrown1"
-            className="btn btn-outline h-14 rounded-2xl px-6 text-base font-semibold"
+            className="btn btn-outline button-refined h-14 rounded-2xl px-6 text-base font-semibold"
             target="_blank"
           >
             <svg

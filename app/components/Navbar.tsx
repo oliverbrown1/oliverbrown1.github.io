@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react"
-import { button } from "motion/react-client";
+import Link from "next/link";
 
 type NavbarProps = {
   buttonOnClick: () => void;
@@ -47,28 +47,28 @@ const Navbar = ({ buttonOnClick }: NavbarProps) => {
             y : "0%"
         }
       }}
-      className="navbar fixed top-0 z-30 w-full bg-base-200 px-6 shadow-sm pt-3"
+      className="navbar fixed top-0 z-30 w-full bg-base-200/88 px-6 pt-3 shadow-[0_10px_32px_rgba(2,6,23,0.25)] backdrop-blur"
     >
       {/* <header className="navbar fixed top-0 z-30 w-full bg-base-200 px-6 shadow-sm pt-3"> */}
         <div className="flex-1">
-          <a className="text-sm md:text-xl font-semibold tracking-wide text-secondary" href="/">
+          <Link className="font-mono text-sm md:text-lg font-semibold tracking-[0.24em] text-secondary" href="/">
             www.oliverb.work
-          </a>
+          </Link>
         </div>
         <nav className="flex-none">
-          <ul className="menu menu-horizontal gap-2 text-md font-medium">
+          <ul className="menu menu-horizontal gap-1 rounded-full border border-base-300/60 bg-base-100/40 p-1 text-sm font-medium md:text-base">
             <li>
-                <a href="#about" onClick={aboutNav} className={`hover:text-primary-focus ${activeTab === "about" ? "text-secondary font-bold" : ""}`}>
+                <a href="#about" onClick={aboutNav} className={`rounded-full hover:text-primary-focus ${activeTab === "about" ? "bg-primary/16 text-secondary font-bold" : ""}`}>
                 About
                </a>
             </li>
             <li>
-              <a href="#portfolio" className={`hover:text-primary-focus ${activeTab === "portfolio" ? "text-secondary font-bold" : ""}`} onClick={() => enableTab("portfolio")}>
+              <a href="#portfolio" className={`rounded-full hover:text-primary-focus ${activeTab === "portfolio" ? "bg-primary/16 text-secondary font-bold" : ""}`} onClick={() => enableTab("portfolio")}>
                 Portfolio
               </a>
             </li>
             <li>
-              <a href="#contact" className={`hover:text-primary-focus ${activeTab === "contact" ? "text-secondary font-bold" : ""}`} onClick={() => enableTab("contact")}>
+              <a href="#contact" className={`rounded-full hover:text-primary-focus ${activeTab === "contact" ? "bg-primary/16 text-secondary font-bold" : ""}`} onClick={() => enableTab("contact")}>
                 Contact
               </a>
             </li>
