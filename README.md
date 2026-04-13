@@ -1,4 +1,4 @@
-# Portfolio Website
+# AI Slop Website
 
 The link to the website can be found [here](www.oliverb.work).
 
