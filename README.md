@@ -1,6 +1,6 @@
 # Portfolio Website
 
-The link to the website can be found [here](www.oliverb.work).
+The link to the website can be found [here](https://www.oliverb.work).
 
 This is a Next.js deployment, using a React/DaisyUI frontend. The previous version of my portfolio site used a Bootstrap frontend (CSS framework), the link to that repo can be found [here](https://github.com/oliverbrown1/portfolio_website_old).
 
